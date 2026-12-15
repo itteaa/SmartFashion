@@ -1,14 +1,15 @@
-
 package com.mycompany.smartfashion;
 
 public class Dress extends Produk implements DapatDitukar {
+
+    private static final long serialVersionUID = 1L;
 
     private String ukuran;
     private String modelDress;
 
     public Dress(String kodeProduk, String namaProduk,
-                 double harga, int stok,
-                 String ukuran, String modelDress) {
+            double harga, int stok,
+            String ukuran, String modelDress) {
 
         super(kodeProduk, namaProduk, harga, stok);
         this.ukuran = ukuran;

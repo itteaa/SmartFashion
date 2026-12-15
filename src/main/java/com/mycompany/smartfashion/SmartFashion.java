@@ -1,4 +1,3 @@
-
 package com.mycompany.smartfashion;
 
 import java.util.Scanner;
@@ -13,24 +12,37 @@ public class SmartFashion {
         int jumlahProduk = 0;
         boolean isRunning = true;
 
-        // DATA AWAL PRODUK
-        daftarProduk[jumlahProduk++] = new Baju(
-                "BJ001", "Kaos Oversize", 85000, 10, "L", "Kaos");
+        // MEMUAT DATA DARI FILE (Deserialization) SAAT PROGRAM DIMULAI
+        int hasilMuat = ManajemenFile.muatDataDariFile(daftarProduk);
 
-        daftarProduk[jumlahProduk++] = new Baju(
-                "BJ002", "Kemeja Linen", 150000, 8, "M", "Kemeja");
+        if (hasilMuat >= 0) {
+            jumlahProduk = hasilMuat;
+            ManajemenFile.catatLog("PROGRAM DIMULAI - " + hasilMuat
+                    + " produk dimuat dari file");
+        } else {
+            // Jika belum ada file data, gunakan data awal
+            // DATA AWAL PRODUK
+            daftarProduk[jumlahProduk++] = new Baju(
+                    "BJ001", "Kaos Oversize", 85000, 10, "L", "Kaos");
 
-        daftarProduk[jumlahProduk++] = new Baju(
-                "BJ003", "Hoodie Basic", 180000, 6, "XL", "Hoodie");
+            daftarProduk[jumlahProduk++] = new Baju(
+                    "BJ002", "Kemeja Linen", 150000, 8, "M", "Kemeja");
 
-        daftarProduk[jumlahProduk++] = new Celana(
-                "CL001", "Jeans Regular", 220000, 7, "32", "Jeans");
+            daftarProduk[jumlahProduk++] = new Baju(
+                    "BJ003", "Hoodie Basic", 180000, 6, "XL", "Hoodie");
 
-        daftarProduk[jumlahProduk++] = new Celana(
-                "CL002", "Cargo Pants", 195000, 5, "30", "Cargo");
+            daftarProduk[jumlahProduk++] = new Celana(
+                    "CL001", "Jeans Regular", 220000, 7, "32", "Jeans");
 
-        daftarProduk[jumlahProduk++] = new Dress(
-                "DR001", "Dress Floral", 275000, 6, "M", "Floral");
+            daftarProduk[jumlahProduk++] = new Celana(
+                    "CL002", "Cargo Pants", 195000, 5, "30", "Cargo");
+
+            daftarProduk[jumlahProduk++] = new Dress(
+                    "DR001", "Dress Floral", 275000, 6, "M", "Floral");
+
+            ManajemenFile.catatLog("PROGRAM DIMULAI - menggunakan data awal ("
+                    + jumlahProduk + " produk)");
+        }
 
         do {
             System.out.println();
@@ -41,7 +53,10 @@ public class SmartFashion {
             System.out.println("1. Tambah Data Baru");
             System.out.println("2. Tampilkan Seluruh Data");
             System.out.println("3. Pencarian / Aksi Interface");
-            System.out.println("4. Keluar");
+            System.out.println("4. Simpan Data ke File (Serialization)");
+            System.out.println("5. Muat Data dari File (Deserialization)");
+            System.out.println("6. Tampilkan Log Transaksi");
+            System.out.println("7. Keluar (data disimpan otomatis)");
             System.out.println("==============================================");
             System.out.print("Pilih menu: ");
 
@@ -133,6 +148,8 @@ public class SmartFashion {
                                 kode, nama, harga, stok, ukuran, jenisBaju);
 
                         System.out.println("Data baju berhasil ditambahkan!");
+                        ManajemenFile.catatLog("TAMBAH PRODUK - Baju: "
+                                + kode + " - " + nama);
 
                     } else if (jenis == 2) {
                         System.out.print("Ukuran celana: ");
@@ -152,6 +169,8 @@ public class SmartFashion {
                                 kode, nama, harga, stok, ukuran, jenisCelana);
 
                         System.out.println("Data celana berhasil ditambahkan!");
+                        ManajemenFile.catatLog("TAMBAH PRODUK - Celana: "
+                                + kode + " - " + nama);
 
                     } else {
                         System.out.print("Ukuran dress: ");
@@ -171,6 +190,8 @@ public class SmartFashion {
                                 kode, nama, harga, stok, ukuran, modelDress);
 
                         System.out.println("Data dress berhasil ditambahkan!");
+                        ManajemenFile.catatLog("TAMBAH PRODUK - Dress: "
+                                + kode + " - " + nama);
                     }
                     break;
 
@@ -311,6 +332,9 @@ public class SmartFashion {
                                 System.out.println(
                                         "Harga setelah diskon: Rp"
                                         + (produk.getHarga() - jumlahDiskon));
+                                ManajemenFile.catatLog("HITUNG DISKON - "
+                                        + produk.getNamaProduk()
+                                        + " (diskon Rp" + jumlahDiskon + ")");
                             } else {
                                 System.out.println(
                                         "Produk ini tidak memiliki fitur diskon.");
@@ -324,6 +348,8 @@ public class SmartFashion {
                                         (DapatDitukar) produk;
 
                                 tukar.prosesPenukaran();
+                                ManajemenFile.catatLog("PENUKARAN PRODUK - "
+                                        + produk.getNamaProduk());
                             } else {
                                 System.out.println(
                                         "Produk ini tidak memiliki fitur penukaran.");
@@ -335,8 +361,44 @@ public class SmartFashion {
                     }
                     break;
 
-                // MENU 4: KELUAR
+                // MENU 4: SIMPAN DATA (SERIALIZATION)
                 case 4:
+                    System.out.println("\n--- SIMPAN DATA KE FILE ---");
+                    if (ManajemenFile.simpanDataKeFile(
+                            daftarProduk, jumlahProduk)) {
+                        ManajemenFile.catatLog("SIMPAN DATA - " + jumlahProduk
+                                + " produk disimpan ke "
+                                + ManajemenFile.FILE_DATA);
+                    }
+                    break;
+
+                // MENU 5: MUAT DATA (DESERIALIZATION)
+                case 5:
+                    System.out.println("\n--- MUAT DATA DARI FILE ---");
+                    System.out.println(
+                            "Perhatian: data yang belum disimpan akan diganti.");
+                    int dimuat = ManajemenFile.muatDataDariFile(daftarProduk);
+                    if (dimuat >= 0) {
+                        jumlahProduk = dimuat;
+                        ManajemenFile.catatLog("MUAT DATA - " + dimuat
+                                + " produk dimuat dari "
+                                + ManajemenFile.FILE_DATA);
+                    }
+                    break;
+
+                // MENU 6: TAMPILKAN LOG TRANSAKSI
+                case 6:
+                    ManajemenFile.bacaLogTransaksi();
+                    break;
+
+                // MENU 7: KELUAR (SIMPAN OTOMATIS)
+                case 7:
+                    System.out.println("\nMenyimpan data sebelum keluar...");
+                    if (ManajemenFile.simpanDataKeFile(
+                            daftarProduk, jumlahProduk)) {
+                        ManajemenFile.catatLog("KELUAR - " + jumlahProduk
+                                + " produk disimpan otomatis");
+                    }
                     isRunning = false;
                     System.out.println(
                             "\nTerima kasih telah menggunakan SmartFashion!");

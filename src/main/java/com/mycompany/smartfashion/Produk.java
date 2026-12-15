@@ -1,9 +1,11 @@
-
 package com.mycompany.smartfashion;
 
+import java.io.Serializable;
 import java.util.Locale;
 
-public abstract class Produk {
+public abstract class Produk implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String kodeProduk;
     private String namaProduk;
@@ -78,8 +80,12 @@ public abstract class Produk {
         return totalProduk;
     }
 
+    // Sinkronisasi counter static setelah deserialisasi
+    public static void setTotalProduk(int total) {
+        totalProduk = total;
+    }
+
     // Abstract method yang wajib di-override
-    // oleh setiap subclass
     public abstract void tampilkanDetailKhusus();
 
     // Menampilkan informasi produk

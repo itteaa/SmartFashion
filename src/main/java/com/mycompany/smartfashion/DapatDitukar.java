@@ -1,4 +1,3 @@
-
 package com.mycompany.smartfashion;
 
 public interface DapatDitukar {

@@ -1,14 +1,15 @@
-
 package com.mycompany.smartfashion;
 
 public class Celana extends Produk implements DapatDiskon {
+
+    private static final long serialVersionUID = 1L;
 
     private String ukuran;
     private String jenisCelana;
 
     public Celana(String kodeProduk, String namaProduk,
-                  double harga, int stok,
-                  String ukuran, String jenisCelana) {
+            double harga, int stok,
+            String ukuran, String jenisCelana) {
 
         super(kodeProduk, namaProduk, harga, stok);
         this.ukuran = ukuran;
