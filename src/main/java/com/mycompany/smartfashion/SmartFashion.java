@@ -1,10 +1,17 @@
 package com.mycompany.smartfashion;
 
 import java.util.Scanner;
+import javafx.application.Application;
 
 public class SmartFashion {
 
     public static void main(String[] args) {
+
+        // argumen "cli" (kode CLI lama di bawah tetap utuh)
+        if (args.length == 0 || !args[0].equalsIgnoreCase("cli")) {
+            Application.launch(SmartFashionGUI.class, args);
+            return;
+        }
 
         Scanner scanner = new Scanner(System.in);
 
@@ -249,7 +256,7 @@ public class SmartFashion {
                             System.out.println("Produk tidak ditemukan.");
                         }
 
-                    // PENCARIAN BERDASARKAN HARGA
+                        // PENCARIAN BERDASARKAN HARGA
                     } else if (aksi == 2) {
                         System.out.print("Masukkan harga produk: ");
 
@@ -275,7 +282,7 @@ public class SmartFashion {
                             System.out.println("Produk tidak ditemukan.");
                         }
 
-                    // AKSI INTERFACE: DISKON ATAU PENUKARAN
+                        // AKSI INTERFACE: DISKON ATAU PENUKARAN
                     } else if (aksi == 3 || aksi == 4) {
 
                         if (jumlahProduk == 0) {
@@ -314,11 +321,11 @@ public class SmartFashion {
 
                             // instanceof sebelum memanggil interface
                             if (produk instanceof DapatDiskon) {
-                                DapatDiskon diskon =
-                                        (DapatDiskon) produk;
+                                DapatDiskon diskon
+                                        = (DapatDiskon) produk;
 
-                                double jumlahDiskon =
-                                        diskon.hitungDiskon();
+                                double jumlahDiskon
+                                        = diskon.hitungDiskon();
 
                                 System.out.println("\n--- INFORMASI DISKON ---");
                                 System.out.println(
@@ -344,8 +351,8 @@ public class SmartFashion {
 
                             // instanceof sebelum memanggil interface
                             if (produk instanceof DapatDitukar) {
-                                DapatDitukar tukar =
-                                        (DapatDitukar) produk;
+                                DapatDitukar tukar
+                                        = (DapatDitukar) produk;
 
                                 tukar.prosesPenukaran();
                                 ManajemenFile.catatLog("PENUKARAN PRODUK - "
