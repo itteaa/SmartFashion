@@ -2,14 +2,18 @@ package com.mycompany.smartfashion;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -26,6 +30,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 // GUI JavaFX (Pertemuan 13)
@@ -230,6 +235,7 @@ public class SmartFashionGUI extends Application {
         Button tombolSimpan = new Button("Simpan Data");
         Button tombolMuat = new Button("Muat Data");
         Button tombolLog = new Button("Lihat Log");
+        Button tombolFormFxml = new Button("Form Produk (FXML)"); // Pertemuan 14
 
         Button[] tombolSidebar = {tombolSemua, tombolDiskon, tombolTukar,
             tombolSimpan, tombolMuat, tombolLog};
@@ -246,6 +252,10 @@ public class SmartFashionGUI extends Application {
         sidebar.setPadding(new Insets(15));
         sidebar.setPrefWidth(170);
         sidebar.setStyle("-fx-background-color: #ecf0f1;");
+        // Pertemuan 14: tombol pembuka formulir FXML
+        tombolFormFxml.setMaxWidth(Double.MAX_VALUE);
+        aturEfekHover(tombolFormFxml);
+        sidebar.getChildren().add(tombolFormFxml);
         root.setLeft(sidebar);
 
         // ---------- CENTER: pencarian, daftar, detail, form ----------
@@ -351,6 +361,7 @@ public class SmartFashionGUI extends Application {
             setStatus("Menampilkan log transaksi.");
         });
         tombolTambah.setOnAction(event -> aksiTambah());
+        tombolFormFxml.setOnAction(event -> bukaFormFxml()); // Pertemuan 14
 
         // ActionEvent: pilihan ComboBox mengubah label form
         comboJenis.setOnAction(event -> {
@@ -609,6 +620,63 @@ public class SmartFashionGUI extends Application {
             return "Log masih kosong.";
         }
         return hasil.toString();
+    }
+
+    // Pertemuan 14: membuka formulir FXML (dibungkus error handling)
+    private void bukaFormFxml() {
+        try {
+            java.net.URL lokasi = SmartFashionGUI.class
+                    .getResource("FormProdukView.fxml");
+            if (lokasi == null) {
+                throw new IOException("File FormProdukView.fxml tidak ditemukan.");
+            }
+
+            FXMLLoader loader = new FXMLLoader(lokasi);
+            Parent isi = loader.load();
+            FormProdukController controller = loader.getController();
+
+            Stage formStage = new Stage();
+            formStage.setTitle("SmartFashion - Form Tambah Produk (FXML)");
+            formStage.initOwner(stage);
+            formStage.initModality(Modality.APPLICATION_MODAL);
+            formStage.setScene(new Scene(isi, 540, 560));
+
+            controller.setPenghubung(formStage,
+                    kode -> kodeSudahAda(kode),
+                    produk -> tambahDariForm(produk));
+            formStage.showAndWait();
+
+            fieldCari.clear();
+            segarkanList("");
+            setStatus("Form FXML ditutup. Total produk: " + jumlahProduk);
+
+        } catch (IOException | RuntimeException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.initOwner(stage);
+            alert.setTitle("Gagal Membuka Form");
+            alert.setHeaderText(null);
+            alert.setContentText("Formulir FXML tidak dapat dimuat: "
+                    + e.getMessage());
+            alert.showAndWait();
+            e.printStackTrace();
+        }
+    }
+
+    private boolean kodeSudahAda(String kode) {
+        for (int i = 0; i < jumlahProduk; i++) {
+            if (daftarProduk[i].getKodeProduk().equalsIgnoreCase(kode)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean tambahDariForm(Produk produk) {
+        if (jumlahProduk >= daftarProduk.length) {
+            return false;
+        }
+        daftarProduk[jumlahProduk++] = produk;
+        return true;
     }
 
     private void muatAtauSiapkanData() {
