@@ -8,3 +8,5 @@
 [2026-12-17 07:38:29] PROGRAM DIMULAI (GUI) - 6 produk dimuat dari file
 [2026-12-17 07:38:43] LOGIN - petugas admin masuk
 [2026-12-17 07:40:04] KELUAR - 6 produk disimpan otomatis (jendela ditutup)
+[2026-12-17 14:39:46] PROGRAM DIMULAI (GUI) - 6 produk dimuat dari file
+[2026-12-17 14:39:50] KELUAR - 6 produk disimpan otomatis (jendela ditutup)

@@ -1,0 +1,183 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx/25"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.mycompany.smartfashion.controller.SmartFashionController"
+    prefWidth="1050"
+    prefHeight="720">
+
+    <top>
+        <VBox spacing="5"
+              style="-fx-background-color: #243447;">
+            <padding>
+                <Insets top="16" right="20" bottom="14" left="20"/>
+            </padding>
+
+            <Label
+                text="SMARTFASHION — MANAJEMEN PRODUK"
+                style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <Label
+                text="Pertemuan 15 | Separation of Concerns dan MVC"
+                style="-fx-text-fill: white;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.43">
+            <items>
+
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="16" right="14" bottom="16" left="16"/>
+                    </padding>
+
+                    <Label text="FORM TAMBAH PRODUK"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <GridPane hgap="10" vgap="9">
+                        <Label text="Jenis:"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbJenis"
+                                  maxWidth="Infinity"
+                                  GridPane.rowIndex="0"
+                                  GridPane.columnIndex="1"/>
+
+                        <Label text="Kode:"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfKode"
+                                   promptText="Contoh BJ101"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Nama:"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfNama"
+                                   GridPane.rowIndex="2"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Harga:"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfHarga"
+                                   promptText="Contoh 85000"
+                                   GridPane.rowIndex="3"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Stok:"
+                               GridPane.rowIndex="4"
+                               GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfStok"
+                                   promptText="Contoh 10"
+                                   GridPane.rowIndex="4"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Ukuran:"
+                               GridPane.rowIndex="5"
+                               GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfUkuran"
+                                   promptText="Contoh M atau 32"
+                                   GridPane.rowIndex="5"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Jenis / Model:"
+                               GridPane.rowIndex="6"
+                               GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfDetail"
+                                   promptText="Jenis atau model produk"
+                                   GridPane.rowIndex="6"
+                                   GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Button text="Tambah Produk"
+                            onAction="#handleTambah"
+                            maxWidth="Infinity"/>
+
+                    <Separator/>
+
+                    <Label text="PENCARIAN PRODUK"
+                           style="-fx-font-weight: bold;"/>
+
+                    <TextField fx:id="tfCari"
+                               promptText="Cari kode atau nama produk..."/>
+
+                    <HBox spacing="8">
+                        <Button text="Cari" onAction="#handleCari"/>
+                        <Button text="Reset" onAction="#handleResetCari"/>
+                    </HBox>
+
+                    <Label text="DAFTAR PRODUK"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <ListView fx:id="lvProduk"
+                              VBox.vgrow="ALWAYS"/>
+
+                    <Label fx:id="lblJumlah" text="Produk: 0 / 0"/>
+                </VBox>
+
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="14"/>
+                    </padding>
+
+                    <Label text="DETAIL DAN HASIL AKSI"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <TextArea fx:id="taDetail"
+                              editable="false"
+                              wrapText="true"
+                              promptText="Pilih produk untuk melihat detail..."
+                              VBox.vgrow="ALWAYS"/>
+
+                    <HBox spacing="8">
+                        <Button text="Hitung Diskon"
+                                onAction="#handleDiskon"/>
+                        <Button text="Proses Penukaran"
+                                onAction="#handleTukar"/>
+                        <Button text="Hapus Produk"
+                                onAction="#handleHapus"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <Label text="FILE I/O DAN LOG TRANSAKSI"
+                           style="-fx-font-weight: bold;"/>
+
+                    <HBox spacing="8">
+                        <Button text="Simpan Data"
+                                onAction="#handleSimpan"/>
+                        <Button text="Muat Data"
+                                onAction="#handleMuat"/>
+                        <Button text="Lihat Log"
+                                onAction="#handleLog"/>
+                    </HBox>
+
+                    <Label text="STATUS:"
+                           style="-fx-font-weight: bold;"/>
+
+                    <Label fx:id="lblStatus"
+                           text="Aplikasi siap."
+                           wrapText="true"/>
+                </VBox>
+
+            </items>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <Label
+            text="SmartFashion | MVC: Model mengelola data, View menampilkan tampilan, Controller mengatur interaksi."
+            maxWidth="Infinity"
+            style="-fx-background-color: #e9eef2; -fx-padding: 9;"/>
+    </bottom>
+
+</BorderPane>
